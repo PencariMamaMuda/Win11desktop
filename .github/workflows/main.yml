@@ -32,4 +32,3 @@ jobs:
         with:
           name: Win11Desktop-APK
           path: project/app/build/outputs/apk/debug/*.apk
-          
