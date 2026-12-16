@@ -7,7 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q ./*.zip -d src
+      - name: Ekstrak zip
+        run: |
+          Z=$(ls -t *.zip | head -1)
+          echo "Memakai: $Z"
+          mkdir src
+          unzip -q "$Z" -d src
+          ls src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
